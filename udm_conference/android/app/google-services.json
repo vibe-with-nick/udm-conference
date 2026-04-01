@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "788509722118",
+    "project_id": "udm-conference",
+    "storage_bucket": "udm-conference.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:788509722118:android:246e4c43d488d505746587",
+        "android_client_info": {
+          "package_name": "com.example.udm_conference"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAn2sAlO-Pye7v_CLvu7X8zXuP1KBTqCmU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:788509722118:android:46c6b64bd93d0186746587",
+        "android_client_info": {
+          "package_name": "com.udm.conference"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAn2sAlO-Pye7v_CLvu7X8zXuP1KBTqCmU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
