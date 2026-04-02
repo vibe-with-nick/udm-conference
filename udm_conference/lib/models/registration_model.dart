@@ -11,7 +11,9 @@ class RegistrationModel {
   final double total;
   final bool optionHotel;
   final bool optionTransport;
+  final String? hotelChoisi;
   final List<String> activitesChoisies;
+  final String? remarques;
   final DateTime createdAt;
   final DateTime updatedAt;
 
@@ -24,7 +26,9 @@ class RegistrationModel {
     required this.total,
     this.optionHotel = false,
     this.optionTransport = false,
+    this.hotelChoisi,
     this.activitesChoisies = const [],
+    this.remarques,
     required this.createdAt,
     required this.updatedAt,
   });
@@ -40,7 +44,9 @@ class RegistrationModel {
       total: (data['total'] ?? 0).toDouble(),
       optionHotel: data['optionHotel'] ?? false,
       optionTransport: data['optionTransport'] ?? false,
+      hotelChoisi: data['hotelChoisi'],
       activitesChoisies: List<String>.from(data['activitesChoisies'] ?? []),
+      remarques: data['remarques'],
       createdAt: (data['createdAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
       updatedAt: (data['updatedAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
     );
@@ -55,7 +61,9 @@ class RegistrationModel {
       'total': total,
       'optionHotel': optionHotel,
       'optionTransport': optionTransport,
+      'hotelChoisi': hotelChoisi,
       'activitesChoisies': activitesChoisies,
+      'remarques': remarques,
       'createdAt': Timestamp.fromDate(createdAt),
       'updatedAt': Timestamp.fromDate(updatedAt),
     };
@@ -65,7 +73,8 @@ class RegistrationModel {
     String? id, String? userId, String? conferenceId,
     TypeParticipation? typeParticipation, RegistrationStatus? statut,
     double? total, bool? optionHotel, bool? optionTransport,
-    List<String>? activitesChoisies, DateTime? createdAt, DateTime? updatedAt,
+    String? hotelChoisi, List<String>? activitesChoisies,
+    String? remarques, DateTime? createdAt, DateTime? updatedAt,
   }) {
     return RegistrationModel(
       id: id ?? this.id,
@@ -76,7 +85,9 @@ class RegistrationModel {
       total: total ?? this.total,
       optionHotel: optionHotel ?? this.optionHotel,
       optionTransport: optionTransport ?? this.optionTransport,
+      hotelChoisi: hotelChoisi ?? this.hotelChoisi,
       activitesChoisies: activitesChoisies ?? this.activitesChoisies,
+      remarques: remarques ?? this.remarques,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
     );

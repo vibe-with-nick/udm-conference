@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../providers/auth_provider.dart';
@@ -15,6 +14,7 @@ import '../screens/admin/admin_dashboard_screen.dart';
 import '../screens/admin/admin_conferences_screen.dart';
 import '../screens/admin/admin_articles_screen.dart';
 import '../screens/admin/admin_registrations_screen.dart';
+import '../screens/profile/change_password_screen.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   final authState = ref.watch(authStateProvider);
@@ -58,6 +58,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/admin/conferences', builder: (_, __) => const AdminConferencesScreen()),
       GoRoute(path: '/admin/articles', builder: (_, __) => const AdminArticlesScreen()),
       GoRoute(path: '/admin/registrations', builder: (_, __) => const AdminRegistrationsScreen()),
+      GoRoute(path: '/change-password', builder: (_, __) => const ChangePasswordScreen()),
     ],
   );
 });

@@ -21,7 +21,7 @@ class ArticleRepository {
 
   Future<String> submitArticle(ArticleModel article, File pdfFile) async {
     final id = const Uuid().v4();
-    final pdfUrl = await _storageService.uploadFile('articles/\$id.pdf', pdfFile);
+    final pdfUrl = await _storageService.uploadFile('articles/$id.pdf', pdfFile);
     final art = article.copyWith(id: id, pdfUrl: pdfUrl);
     await _firestoreService.createDocument('articles', id, art.toFirestore());
     return id;
@@ -51,5 +51,14 @@ class ArticleRepository {
       'commentaireAdmin': comment,
       'reviewedAt': Timestamp.fromDate(DateTime.now()),
     });
+  }
+
+  Future<void> deleteArticle(String articleId, String? pdfUrl) async {
+    if (pdfUrl != null && pdfUrl.isNotEmpty) {
+      try {
+        await _storageService.deleteFile(pdfUrl);
+      } catch (_) {}
+    }
+    await _firestoreService.deleteDocument('articles', articleId);
   }
 }
